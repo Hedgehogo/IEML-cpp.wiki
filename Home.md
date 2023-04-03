@@ -1,4 +1,4 @@
-It is recommended to read the IEML specification before reading the guides.
+It is recommended to read the [IEML](https://github.com/Hedgehogo/IEML.io) specification before reading the guides.
 
 # Basics
 ## Minimum working example code.
