@@ -16,14 +16,14 @@ int main() {
 ## How do I upload a document?
 To do this, use the `ieml::from()` or `ieml::fromFile()` function. They both return ieml::Node. Both optionally take an anchor list as the second argument. 
 
-`ieml::from()` takes a string-document as the first argument.
+`ieml::from()` takes a string-document as the first argument. If it fails it throws a `FailedParseException`. 
 
 Example:
 ```cpp
 ieml::Node node{ieml::from("key: 10")};
 ```
 
-`ieml::fromFile()` takes the path to the file as the first argument.
+`ieml::fromFile()` takes the path to the file as the first argument. If it fails it throws a `FailedParseException`. If the file could not be read it throws `FailedReadFileException`.
 
 Example:
 ```cpp
@@ -46,7 +46,7 @@ std::cout << node.as<int>(); //10
 
 *Use the `ieml::Node::operator[]()` or the `ieml::Node::at()` function.*
 
-You can pass a string or a number to these functions to get a child node.
+You can pass a string or a number to these functions to get a child node. If it fails it throws a `NodeAnotherTypeException`. 
 
 Examples:
 ```cpp
