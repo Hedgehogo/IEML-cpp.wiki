@@ -60,13 +60,13 @@ std::cout << node.at[0].as<double>(); //23.7
 
 ***
 
-*Use `ieml::Node::getTag()`, `ieml::Node::getFilePath()`, `ieml::Node::getTakeAnchorName()` and `ieml::Node::getGetAnchorName()` to get metadata.
+*Use `ieml::Node::getTag()`, `ieml::Node::getFilePath()`and `ieml::Node::getAnchorName()` to get metadata.
 These functions return `std::optional`, containing the relevant data in case the Node has these characteristics.*
 
 Example:
 ```cpp
 ieml::Node node{ieml::from("&anchor 15")};
-std::cout << node.getTakeAnchorName().value(); //anchor
+std::cout << node.getAnchorName().value(); //anchor
 ```
 
 ## How do I know if `ieml::Node` has the necessary data?
