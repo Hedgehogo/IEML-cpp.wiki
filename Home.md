@@ -33,7 +33,7 @@ ieml::Node node{ieml::fromFile("test.ieml")};
 ## How to get data from `ieml::Node`?
 *Use the function `ieml::Node::as<T>()`.*
 
-This function converts the Node to the desired type. If it fails it throws a `NotRequestedTypeException`. This function is sufficient in most cases.
+This function converts the Node to the desired type. If it fails it throws a `FailedConvertDataException`. This function is sufficient in most cases.
 There are also functions `ieml::Node::asOr<T>()` and `ieml::Node::asPtrOr<T>()`.
 
 Example:
