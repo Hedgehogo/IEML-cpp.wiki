@@ -118,8 +118,8 @@ The returned value indicates that the conversion was successful.
 Example:
 ```cpp
 struct Vec2 {
-    float x;
-    float y;
+	float x;
+	float y;
 }
 
 template <>
