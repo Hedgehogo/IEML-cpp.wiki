@@ -113,6 +113,7 @@ std::cout << node.getType() == ieml::NodeType::Raw; //true
 
 ## Can I make the function `ieml::Node::as<T>()` know how to convert to my type?
 Yes, you can. To do that, you have to specialize the structure `ieml::Decode<T>` for your type, giving it a static function decode() that takes a constant reference to ieml::Node as first argument, a reference to your type as second argument and has a bool as the return value.
+The returned value indicates that the conversion was successful.
 
 Example:
 ```cpp
@@ -123,8 +124,9 @@ struct Vec2 {
 
 template <>
 struct ieml::Decode<Vec2> {
-    static bool decode(const ieml::Node& node, Vec2& object) {
-        return Vec2{node["x"].as<float>(), node["x"].as<float>()};
+    static bool decode(const ieml::Node& node, Vec2& vec2) {
+        vec2 = Vec2{node["x"].as<float>(), node["x"].as<float>()};
+        return true;
     }
 };
 ```
