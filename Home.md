@@ -124,9 +124,9 @@ struct Vec2 {
 
 template <>
 struct ieml::Decode<Vec2> {
-    static bool decode(const ieml::Node& node, Vec2& vec2) {
-        vec2 = Vec2{node["x"].as<float>(), node["y"].as<float>()};
-        return true;
-    }
+	static bool decode(const ieml::Node& node, Vec2& vec2) {
+		vec2 = Vec2{node["x"].as<float>(), node["y"].as<float>()};
+		return true;
+	}
 };
 ```
