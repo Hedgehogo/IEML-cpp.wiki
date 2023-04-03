@@ -66,7 +66,7 @@ These functions return `std::optional`, containing the relevant data in case the
 Example:
 ```cpp
 ieml::Node node{ieml::from("&anchor 15")};
-std::cout << node.getTakeAnchorName(); //anchor
+std::cout << node.getTakeAnchorName().value(); //anchor
 ```
 
 ## How do I know if `ieml::Node` has the necessary data?
