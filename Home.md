@@ -55,7 +55,7 @@ std::cout << node["key"].as<std::string>(); //Hello
 ```
 ```cpp
 ieml::Node node{ieml::from("- 23.7")};
-std::cout << node.at[0].as<double>(); //23.7
+std::cout << node.at(0).as<double>(); //23.7
 ```
 
 ***
