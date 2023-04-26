@@ -61,7 +61,8 @@ std::cout << node.at(0).as<double>(); //23.7
 ***
 
 *Use `ieml::Node::getTag()`, `ieml::Node::getFilePath()`and `ieml::Node::getAnchorName()` to get metadata.
-These functions return `std::optional`, containing the relevant data in case the Node has these characteristics.*
+
+These functions return `std::optional`, containing the relevant data in case the Node has these metadata.*
 
 Example:
 ```cpp
@@ -107,8 +108,8 @@ std::cout << node.getType() == ieml::NodeType::Raw; //true
 
 Example:
 ```cpp
-ieml::Node node{ieml::from("15")};
-std::cout << node.getType() == ieml::NodeType::Raw; //true
+ieml::Node node{ieml::from("&a 15")};
+std::cout << node.isTakeAnchor(); //true
 ```
 
 ## Can I make the function `ieml::Node::as<T>()` know how to convert to my type?
