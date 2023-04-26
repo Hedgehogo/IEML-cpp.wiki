@@ -60,9 +60,9 @@ std::cout << node.at(0).as<double>(); //23.7
 
 ***
 
-*Use `ieml::Node::getTag()`, `ieml::Node::getFilePath()`and `ieml::Node::getAnchorName()` to get metadata.
+*Use `ieml::Node::getTag()`, `ieml::Node::getFilePath()`and `ieml::Node::getAnchorName()` to get metadata.*
 
-These functions return `std::optional`, containing the relevant data in case the Node has these metadata.*
+These functions return `std::optional`, containing the relevant data in case the Node has these metadata.
 
 Example:
 ```cpp
