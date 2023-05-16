@@ -15,7 +15,7 @@ int main() {
 }
 ```
 
-## How do I upload a document?
+## How do I download a document?
 To do this, use the `ieml::from()` or `ieml::fromFile()` function. They both return `ieml::Node`. Both optionally take an anchor list as the second argument. 
 
 `ieml::from()` takes a string-document as the first argument. If it fails it throws a `FailedParseException`. 
