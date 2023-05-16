@@ -70,7 +70,7 @@ Examples:
 
 ```cpp
 ieml::Node node{ieml::from("key: > Hello")};
-std::cout << node["key"]. except().as<std::string>().except(); //"Hello"
+std::cout << node["key"].except().as<std::string>().except(); //"Hello"
 ```
 ```cpp
 ieml::Node node{ieml::from("- 23.7")};
@@ -87,7 +87,7 @@ Example:
 
 ```cpp
 ieml::Node node{ieml::from("= tag: key: > Hello")};
-std::cout << node.at("key"). except().as<std::string>().except(); //"Hello"
+std::cout << node.at("key").except().as<std::string>().except(); //"Hello"
 ```
 
 ***
