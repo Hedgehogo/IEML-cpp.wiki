@@ -37,7 +37,7 @@ ieml::Node node{ieml::fromFile("test.ieml")};
 ## How to get data from `ieml::Node`?
 *Use the function `ieml::Node::as<T>()`.*
 
-This function converts the Node to the desired type. It returns `orl::Result<T, ieml::FailedConvertDataException>`. This function is sufficient in most cases.
+This function converts the Node to the desired type. It returns `ieml::TypeResult<T>`. This function is sufficient in most cases.
 
 Example:
 
@@ -64,7 +64,7 @@ ieml::Node& clear{node.getClear()}; //is a list type
 *Use the `ieml::Node::operator[]()`.*
 
 You can pass a string or a number to these functions to get a child node.
-It returns `orl::Result<ieml::Node&, ieml::NodeAnotherTypeException>`.
+It returns `ieml::ListResult` or `ieml::MapResult`.
 
 Examples:
 
@@ -94,7 +94,7 @@ std::cout << node.at("key").except().as<std::string>().except(); //"Hello"
 
 *Use the `ieml::Node::get()` function to query a node for a specific path*
 
-Accepts strings, numbers, and `ieml::clear`, to call functions `ieml::Node::at()` and `ieml::Node::getClear()`. Then returns the result of their call in argument order. It returns `orl::Result<ieml::Node&, ieml::NodeAnotherTypeException>`.
+Accepts strings, numbers, and `ieml::clear`, to call functions `ieml::Node::at()` and `ieml::Node::getClear()`. Then returns the result of their call in argument order. It returns `ieml::GetResult`.
 
 Example:
 
@@ -108,7 +108,7 @@ std::cout << node.get("key", 0, ieml::clear).except().as<double>().except(); //1
 
 *Use the `ieml::Node::getAs<T>()` function.*
 
-Combines functions `ieml::Node::get()` and `ieml::Node::as<T>()`. Calls `ieml::Node::get()` before calling `ieml::Node::as<T>()`. It returns `orl::Result<ieml::Node&, orl::Error<ieml::NodeAnotherTypeException, ieml::FailedConvertDataException>>`.
+Combines functions `ieml::Node::get()` and `ieml::Node::as<T>()`. Calls `ieml::Node::get()` before calling `ieml::Node::as<T>()`. It returns `ieml::GetAsResult`.
 
 Example:
 
@@ -178,8 +178,7 @@ std::cout << node.isTakeAnchor(); //true
 ```
 
 ## Can I make the function `ieml::Node::as<T>()` know how to convert to my type?
-Yes, you can. To do that, you have to specialize the structure `ieml::Decode<T>` for your type, giving it a static function `decode()` that takes a constant reference to `ieml::Node` as first argument, a reference to your type as second argument and has a bool as the return value.
-The returned value indicates that the conversion was successful.
+Yes, you can. To do that, you have to specialize the structure `ieml::Decode<C, T>` for your type, giving it a static function `decode()` that takes a constant reference to `ieml::Node` as argument and has a ieml::Option<T> as the return value.
 
 Example:
 
@@ -189,15 +188,13 @@ struct Vec2 {
 	float y;
 }
 
-template <>
-struct ieml::Decode<Vec2> {
-	static bool decode(const ieml::Node& node, Vec2& vec2) {
-		try {
-			vec2 = Vec2{node.getAs<float>("x").except(), node.getAs<float>("y").except()};
-			return true;
-		} catch(orl::BaseException& e) {
-			return false;
-		}
+template<>
+struct ieml::Decode<char, Vec2> {
+	static ieml::Option<Vec2> decode(const ieml::Node& node) {
+		return {{
+			node.getAs<float>("x").except(),
+			node.getAs<float>("y").except(),
+		}};
 	}
 };
 ```
