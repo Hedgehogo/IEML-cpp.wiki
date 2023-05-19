@@ -178,7 +178,7 @@ std::cout << node.isTakeAnchor(); //true
 ```
 
 ## Can I make the function `ieml::Node::as<T>()` know how to convert to my type?
-Yes, you can. To do that, you have to specialize the structure `ieml::Decode<C, T>` for your type, giving it a static function `decode()` that takes a constant reference to `ieml::Node` as argument and has a ieml::Option<T> as the return value.
+Yes, you can. To do that, you have to specialize the structure `ieml::Decode<C, T>` for your type, giving it a static function `decode()` that takes a constant reference to `ieml::Node` as argument and has a `ieml::Option<T>` as the return value.
 
 Example:
 
